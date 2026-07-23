@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>World Clock</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#0b1220;
+    color:white;
+}
+
+header{
+    background:#162033;
+    padding:20px;
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+#clockGrid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+    gap:20px;
+
+    padding:25px;
+
+}
+
+.card{
+
+    background:#1b273d;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+
+}
+
+.city{
+
+    font-size:24px;
+
+    margin-bottom:15px;
+
+}
+
+.time{
+
+    font-size:42px;
+
+    font-weight:bold;
+
+}
+
+.date{
+
+    margin-top:10px;
+
+    opacity:.7;
+
+}
+
+.status{
+
+    margin-top:15px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
+.open{
+
+    color:#00d26a;
+
+}
+
+.warning{
+
+    color:orange;
+
+}
+
+.closed{
+
+    color:#ff5252;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+🌍 World Clock
+
+</header>
+
+<div id="clockGrid"></div>
+
+<script>
+
+const cities=[
+
+["🇮🇹 Milano","Europe/Rome"],
+["🇩🇪 Berlino","Europe/Berlin"],
+["🇬🇧 Londra","Europe/London"],
+["🇺🇸 New York","America/New_York"],
+["🇺🇸 Chicago","America/Chicago"],
+["🇺🇸 Los Angeles","America/Los_Angeles"],
+["🇲🇽 Città del Messico","America/Mexico_City"],
+["🇧🇷 San Paolo","America/Sao_Paulo"],
+["🇦🇪 Dubai","Asia/Dubai"],
+["🇮🇳 Nuova Delhi","Asia/Kolkata"],
+["🇵🇰 Karachi","Asia/Karachi"],
+["🇨🇳 Shanghai","Asia/Shanghai"],
+["🇯🇵 Tokyo","Asia/Tokyo"],
+["🇰🇷 Seul","Asia/Seoul"],
+["🇹🇭 Bangkok","Asia/Bangkok"],
+["🇲🇾 Kuala Lumpur","Asia/Kuala_Lumpur"],
+["🇻🇳 Ho Chi Minh","Asia/Ho_Chi_Minh"],
+["🇦🇺 Sydney","Australia/Sydney"]
+
+];
+
+function stato(hour){
+
+if(hour>=8 && hour<18)
+return ["🟢 Ufficio aperto","open"];
+
+if(hour>=18 && hour<20)
+return ["🟡 Quasi chiuso","warning"];
+
+return ["🔴 Chiuso","closed"];
+
+}
+
+function aggiorna(){
+
+const grid=document.getElementById("clockGrid");
+
+grid.innerHTML="";
+
+cities.forEach(c=>{
+
+let now=new Date();
+
+let ora=now.toLocaleTimeString("it-IT",{
+
+timeZone:c[1],
+hour:"2-digit",
+minute:"2-digit",
+second:"2-digit"
+
+});
+
+let data=now.toLocaleDateString("it-IT",{
+
+timeZone:c[1],
+weekday:"long",
+day:"numeric",
+month:"long"
+
+});
+
+let hour=parseInt(now.toLocaleString("en-US",{
+
+timeZone:c[1],
+hour:"numeric",
+hour12:false
+
+}));
+
+let s=stato(hour);
+
+grid.innerHTML+=`
+
+<div class="card">
+
+<div class="city">${c[0]}</div>
+
+<div class="time">${ora}</div>
+
+<div class="date">${data}</div>
+
+<div class="status ${s[1]}">${s[0]}</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+aggiorna();
+
+setInterval(aggiorna,1000);
+
+</script>
+
+</body>
+
+</html>
